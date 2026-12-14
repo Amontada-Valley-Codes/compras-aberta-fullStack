@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 
 const questions = [
   [
@@ -33,6 +34,10 @@ const questions = [
     "O cidadão precisa criar uma conta?",
     "Não. Os cidadãos podem consultar gratuitamente os dados públicos disponíveis e acompanhar como os recursos municipais estão sendo utilizados.",
   ],
+  [
+    "Como solicito o reembolso de uma cobrança?",
+    "Consulte a página de contato para verificar os canais oficiais disponíveis e informe os dados da cobrança. As condições de reembolso e o prazo de resposta ainda aguardam confirmação do responsável pelo produto.",
+  ],
 ];
 
 export function FaqSection() {
@@ -55,7 +60,12 @@ export function FaqSection() {
               style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
             >
               <summary>{question}</summary>
-              <p>{answer}</p>
+              <p>
+                {answer}
+                {question === "Como solicito o reembolso de uma cobrança?" && (
+                  <> <Link href="/contato">Acessar a página de contato</Link>.</>
+                )}
+              </p>
             </details>
           ))}
         </div>

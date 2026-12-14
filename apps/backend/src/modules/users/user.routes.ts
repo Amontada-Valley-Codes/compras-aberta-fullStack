@@ -15,7 +15,7 @@ async function userRoutes(app: FastifyInstance) {
   );
 
   // Cadastro público do gestor público: cria a conta MANAGER já liberada.
-  // O botão da tela já trava enquanto envia; o limite só barra abuso.
+  // O aceite obrigatório também é validado pelo controller/backend.
   app.post(
     "/managers/register",
     {

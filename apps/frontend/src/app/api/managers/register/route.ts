@@ -10,6 +10,7 @@ const bodySchema = z.object({
   name: z.string(),
   email: z.string(),
   password: z.string(),
+  termsAccepted: z.literal(true),
 });
 
 export async function POST(request: Request) {

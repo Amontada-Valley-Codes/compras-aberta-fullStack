@@ -115,6 +115,12 @@ export const MEFlow = ({ data, setData, onExit, onSent }: MEFlowProps) => {
 
   async function submit() {
     if (!wizard.validateAll()) return
+    if (!data.termsAccepted) {
+      const message = 'Aceite os Termos de Uso e a Política de Privacidade para finalizar o cadastro.'
+      wizard.setFieldError('termsAccepted', message)
+      wizard.showAlert(message)
+      return
+    }
     setPending(true)
 
     try {
@@ -183,7 +189,14 @@ export const MEFlow = ({ data, setData, onExit, onSent }: MEFlowProps) => {
               onRemove={handleFileRemove}
             />
           )}
-          {isReview && <StepRevisao data={data} onEdit={wizard.goTo} />}
+          {isReview && (
+            <StepRevisao
+              data={data}
+              onEdit={wizard.goTo}
+              errors={errors}
+              onConsentChange={(termsAccepted) => updateData({ termsAccepted })}
+            />
+          )}
         </WizardStep>
 
         <WizardNav

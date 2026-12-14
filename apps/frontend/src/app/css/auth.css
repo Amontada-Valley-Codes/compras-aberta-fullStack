@@ -966,6 +966,36 @@
   gap: 14px;
 }
 
+.auth-terms-consent {
+  display: grid;
+  gap: 6px;
+  color: var(--graphite);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.auth-terms-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.auth-terms-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--brand-blue);
+}
+.auth-terms-consent a {
+  color: var(--brand-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-terms-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
 .auth-review-block {
   min-width: 0;
   padding: 14px 16px 16px;

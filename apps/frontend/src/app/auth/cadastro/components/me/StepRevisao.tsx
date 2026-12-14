@@ -2,6 +2,8 @@ import { FileCheck } from 'lucide-react'
 
 import { formatCnpj } from '@/lib/format-br'
 import { HiddenPassword, ReviewBlock } from '../ReviewBlock'
+import { TermsAcceptance } from '../TermsAcceptance'
+import type { FieldErrors } from '../useWizard'
 import {
   DOCUMENTS,
   ME_STEPS,
@@ -16,9 +18,11 @@ import {
 interface StepRevisaoProps {
   data: MEData
   onEdit: (step: number) => void
+  errors: FieldErrors<'termsAccepted'>
+  onConsentChange: (checked: boolean) => void
 }
 
-export const StepRevisao = ({ data, onEdit }: StepRevisaoProps) => {
+export const StepRevisao = ({ data, onEdit, errors, onConsentChange }: StepRevisaoProps) => {
   const porte = PORTES.find(({ value }) => value === data.porte_empresa)?.label ?? data.porte_empresa
 
   return (
@@ -84,6 +88,12 @@ export const StepRevisao = ({ data, onEdit }: StepRevisaoProps) => {
           })}
         </ul>
       </ReviewBlock>
+
+      <TermsAcceptance
+        checked={data.termsAccepted}
+        error={errors.termsAccepted}
+        onChange={onConsentChange}
+      />
     </div>
   )
 }

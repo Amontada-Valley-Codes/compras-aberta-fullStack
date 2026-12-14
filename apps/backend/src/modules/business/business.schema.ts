@@ -9,6 +9,7 @@ export const registerBusinessSchema = z.object({
   nome_empresa: z.string().trim().min(2).max(200).describe("Nome da empresa (2 a 200 caracteres)."),
   porte_empresa: z.enum(["MEI", "ME", "EPP", "DEMAIS"]).describe("Porte da empresa."),
   email: email,
+  termsAccepted: z.literal("true", { error: "É necessário aceitar os termos para criar a conta." }),
 });
 
 export type RegisterBusinessDTO = z.infer<typeof registerBusinessSchema>;

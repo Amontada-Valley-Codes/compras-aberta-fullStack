@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma";
+import { withTermsAcceptance } from "../terms/terms-acceptance";
 import type { AccessRequestStatus } from "./access-request.schema";
 
 interface CreateAccessRequestData {
@@ -53,7 +54,12 @@ const accessRequestRepository = {
       data: {
         ...data,
         municipio: { connect: { codigo_ibge: municipioIbge } },
-        user: { create: { ...user, role: "BUSINESS" } },
+        user: {
+          create: withTermsAcceptance({
+            ...user,
+            role: "BUSINESS" as const,
+          }),
+        },
       },
       select: { id: true, status: true, createdAt: true },
     });

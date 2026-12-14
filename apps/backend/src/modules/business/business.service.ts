@@ -6,6 +6,7 @@ import { AppError } from "../../utils/AppError";
 import { validateFile } from "../../utils/upload";
 import { userRepository } from "../users/user.repository";
 import { businessRepository } from "./business.repository";
+import { withTermsAcceptance } from "../terms/terms-acceptance";
 import type { RegisterBusinessDTO } from "./business.schema";
 import type { PorteEmpresa } from "../../../prisma/generated/prisma/client";
 
@@ -92,16 +93,16 @@ export const businessService = {
 
       const trialEndsAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
       const user = await tx.user.create({
-        data: {
+        data: withTermsAcceptance({
           name: data.usuario,
           email: data.email,
           password: hashedPassword,
-          role: "BUSINESS",
+          role: "BUSINESS" as const,
           cnpj: data.cnpj,
           isActive: true, // Ativo com 7 dias de demonstração gratuita
           subscriptionStatus: "trialing",
           trialEndsAt,
-        },
+        }),
       });
 
       return { user, business };

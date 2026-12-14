@@ -84,7 +84,7 @@ const userService = {
   // acesso: a conta já nasce MANAGER e ativa, e o login leva direto ao painel.
   // Espera dados já normalizados pelo registerManagerSchema (e-mail em
   // minúsculas).
-  async registerManager({ name, email, password }: RegisterManagerInput) {
+  async registerManager({ name, email, password }: RegisterManagerInput & { termsAccepted: true }) {
     const existing = await userRepository.findByEmail(email);
 
     if (existing) {

@@ -210,6 +210,7 @@ const accessRequestService = {
     cnpj,
     municipioIbge,
     message,
+    termsAccepted: _termsAccepted,
   }: CreateAccessRequestDTO) {
     const userAlreadyExists = await userRepository.findByEmail(email);
 

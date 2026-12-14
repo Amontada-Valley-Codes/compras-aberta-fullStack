@@ -1,5 +1,6 @@
 import { Prisma } from "../../../prisma/generated/prisma/client";
 import { prisma } from "../../lib/prisma";
+import { withTermsAcceptance } from "../terms/terms-acceptance";
 
 // O status da solicitação de acesso acompanha o usuário porque login,
 // refresh e o middleware de autenticação precisam dele para liberar ou
@@ -115,16 +116,20 @@ const userRepository = {
     });
   },
 
-  async createManager(data: { name: string; email: string; password: string }) {
+  async createManager(data: {
+    name: string;
+    email: string;
+    password: string;
+  }) {
     const trialEndsAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     return prisma.user.create({
-      data: {
+      data: withTermsAcceptance({
         ...data,
-        role: "MANAGER",
+        role: "MANAGER" as const,
         isActive: true,
         subscriptionStatus: "trialing",
         trialEndsAt,
-      },
+      }),
       select: {
         id: true,
         name: true,
