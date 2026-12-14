@@ -49,6 +49,12 @@ export const GestorFlow = ({ data, setData, onExit, onSent }: GestorFlowProps) =
 
   async function submit() {
     if (!wizard.validateAll()) return
+    if (!data.termsAccepted) {
+      const message = 'Aceite os Termos de Uso e a Política de Privacidade para finalizar o cadastro.'
+      wizard.setFieldError('termsAccepted', message)
+      wizard.showAlert(message)
+      return
+    }
     setPending(true)
 
     try {
@@ -94,7 +100,14 @@ export const GestorFlow = ({ data, setData, onExit, onSent }: GestorFlowProps) =
       <form className='auth-form' onSubmit={handleSubmit} noValidate>
         <WizardStep key={step} title={GESTOR_STEPS[step].title} hint={GESTOR_STEPS[step].hint}>
           {step === STEP_SERVIDOR && <StepServidor data={data} errors={errors} onChange={updateData} />}
-          {isReview && <StepRevisao data={data} onEdit={wizard.goTo} />}
+          {isReview && (
+            <StepRevisao
+              data={data}
+              onEdit={wizard.goTo}
+              errors={errors}
+              onConsentChange={(termsAccepted) => updateData({ termsAccepted })}
+            />
+          )}
         </WizardStep>
 
         <WizardNav

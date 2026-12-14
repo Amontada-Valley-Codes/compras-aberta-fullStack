@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const UPDATED_AT = "27 de outubro de 2026";
+const UPDATED_AT = "14 de dezembro de 2026";
 
 const SECTIONS: Array<[id: string, title: string]> = [
   ["sobre", "Sobre a plataforma"],
@@ -8,6 +8,7 @@ const SECTIONS: Array<[id: string, title: string]> = [
   ["uso", "Uso da plataforma"],
   ["contas", "Contas e acesso"],
   ["privacidade", "Privacidade e proteção de dados"],
+  ["cookies", "Cookies e armazenamento no navegador"],
   ["acessibilidade", "Acessibilidade"],
   ["compromissos", "Nossos compromissos"],
   ["alteracoes", "Alterações destes termos"],
@@ -108,17 +109,62 @@ export function TermsPage() {
               </li>
             </ul>
             <p>
-              Esses dados são usados para criar e proteger a conta, validar a empresa e enviar avisos sobre o cadastro.
-              Não vendemos nem cedemos dados pessoais para publicidade. Os dados de empresas e de compras exibidos na
-              plataforma são públicos e vêm das fontes oficiais citadas acima.
+              Os dados informados são usados para criar e operar a conta e, no cadastro de empresa, receber e analisar os
+              documentos enviados. As senhas são armazenadas como hash no sistema; a senha original não é gravada no banco.
+              Os dados de empresas e de compras exibidos na plataforma são públicos e vêm das fontes citadas acima.
+            </p>
+            <p>
+              Para processar cobranças e gerenciar assinaturas, a plataforma utiliza a Stripe e compartilha com ela os
+              dados necessários para criar e gerenciar o cliente na plataforma de pagamentos, como nome e e-mail.
+            </p>
+            <p>
+              O cadastro de empresa atual envia os documentos para armazenamento de arquivos e mantém no banco os dados
+              da conta, da empresa e os caminhos e tipos dos arquivos. O acesso a documentos é feito por rotas protegidas.
             </p>
             <p>
               Você pode pedir acesso, correção ou exclusão dos seus dados pela <Link href="/contato">página de contato</Link>.
+              Para informações sobre cookies de autenticação e dados guardados no navegador, consulte também a seção{" "}
+              <a href="#cookies">Cookies e armazenamento no navegador</a>.
+            </p>
+          </section>
+
+          <section id="cookies">
+            <h2>6. Cookies, autenticação e armazenamento no navegador</h2>
+            <p>
+              A plataforma usa cookies necessários para manter a autenticação. O cookie de sessão contém o token de
+              acesso e o cookie de atualização permite renovar a sessão. Eles são configurados como HttpOnly, portanto
+              não ficam disponíveis para leitura pelo JavaScript da página. Em produção, também são configurados como
+              Secure e usam SameSite=Lax.
+            </p>
+            <p>
+              Na opção “Lembrar-me”, os cookies de sessão e atualização são persistentes: o token de acesso dura 15
+              minutos e o de atualização, até 7 dias; a escolha também é mantida em um cookie pelo mesmo período. Sem essa
+              opção, os cookies de autenticação são cookies de sessão do navegador, sem prazo persistente definido. Enquanto
+              o painel está aberto, a aplicação tenta renovar o token de acesso antes de ele expirar, desde que o token de
+              atualização continue válido. Ao sair, os cookies locais são apagados e a aplicação solicita ao servidor o
+              encerramento da sessão; essa solicitação é feita em melhor esforço.
+            </p>
+            <p>
+              Quando “Lembrar-me” está ativo, o e-mail informado no login também pode ser salvo neste navegador, em
+              armazenamento local, para preencher o próximo acesso. A senha não é salva ali. Se a opção for desmarcada,
+              o e-mail salvo só é removido após um login bem-sucedido; uma tentativa de login malsucedida não remove o
+              e-mail anteriormente armazenado. Também é possível removê-lo limpando os dados do site no navegador.
+            </p>
+            <p>
+              A plataforma também usa armazenamento local do navegador para preferências da empresa, como CNAEs,
+              palavras-chave e município preferido, para estado visual do menu, e como cache local de itens salvos e dados de
+              acompanhamento de licitações. Esses dados podem ser removidos ao limpar os dados do site no navegador; ao
+              sair da conta, os dados locais e de sessão são limpos, preservando apenas o e-mail lembrado quando aplicável.
+              Não foi identificado uso de armazenamento de sessão para preferências no frontend analisado.
+            </p>
+            <p>
+              A plataforma não oferece atualmente um painel de preferências de cookies. A descrição acima se limita aos
+              mecanismos identificados no código da aplicação.
             </p>
           </section>
 
           <section id="acessibilidade">
-            <h2>6. Acessibilidade</h2>
+            <h2>7. Acessibilidade</h2>
             <p>
               Queremos que qualquer pessoa consiga usar a plataforma. Por isso seguimos boas práticas de acessibilidade
               digital: navegação pelo teclado, contraste adequado, textos alternativos em imagens e gráficos, linguagem
@@ -131,7 +177,7 @@ export function TermsPage() {
           </section>
 
           <section id="compromissos">
-            <h2>7. Nossos compromissos</h2>
+            <h2>8. Nossos compromissos</h2>
             <ul>
               <li><b>Transparência:</b> indicar sempre a fonte de cada informação.</li>
               <li><b>Linguagem simples:</b> explicar os dados de compras públicas sem jargão.</li>
@@ -142,7 +188,7 @@ export function TermsPage() {
           </section>
 
           <section id="alteracoes">
-            <h2>8. Alterações destes termos</h2>
+            <h2>9. Alterações destes termos</h2>
             <p>
               Estes termos podem ser atualizados para acompanhar mudanças na plataforma ou na legislação. A data da última
               atualização fica no topo da página. Em caso de dúvida, <Link href="/contato">fale com a equipe</Link>.

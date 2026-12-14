@@ -85,6 +85,13 @@ export function ContactPage() {
         </section>
       )}
 
+      {!hasDirectChannel && (
+        <p className="inst-footnote">
+          Os canais oficiais de atendimento ainda aguardam confirmação do responsável pelo produto. Consulte também os
+          dados institucionais e as pendências indicadas no rodapé.
+        </p>
+      )}
+
       <p className="inst-footnote">
         Ao entrar em contato, os dados que você enviar são usados só para responder ao seu pedido. Veja os{" "}
         <Link href="/termos#privacidade">termos e a política de privacidade</Link>.

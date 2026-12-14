@@ -44,6 +44,7 @@ model user {
   municipio     municipios? @relation(fields: [municipioIbge], references: [codigo_ibge])
 
   refreshTokens refreshToken[]
+  termsAcceptances termsAcceptance[]
 
   accessRequest          accessRequest?  @relation("AccessRequestRequester")
   reviewedAccessRequests accessRequest[] @relation("AccessRequestReviewer")
@@ -107,6 +108,18 @@ model refreshToken {
 
   @@index([userId])
   @@map("RefreshToken")
+}
+
+model termsAcceptance {
+  id           String   @id @default(uuid())
+  userId       String
+  user         user     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  termsVersion String
+  acceptedAt   DateTime @default(now())
+
+  @@unique([userId, termsVersion])
+  @@index([termsVersion, acceptedAt])
+  @@map("TermsAcceptance")
 }
 
 model business {

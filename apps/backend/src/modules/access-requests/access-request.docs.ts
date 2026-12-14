@@ -72,6 +72,7 @@ const createAccessRequestDocs = {
     "",
     "- O login já funciona logo após o envio, mas a área da empresa só é liberada depois que um administrador **aprovar** a solicitação.",
     "- CNPJ e telefone aceitam máscara e são guardados só com dígitos. O CNPJ tem os dígitos verificadores validados.",
+    "- `termsAccepted: true` é obrigatório. A versão e a data do aceite são definidas pelo servidor.",
     "- Não é possível abrir uma nova solicitação para um CNPJ que já tenha outra em análise ou aprovada.",
     "",
     "**Limite:** 3 requisições a cada 10 minutos por IP.",

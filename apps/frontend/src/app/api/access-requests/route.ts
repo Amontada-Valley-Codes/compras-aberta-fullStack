@@ -14,6 +14,7 @@ const bodySchema = z.object({
   cnpj: z.string(),
   municipioIbge: z.number(),
   message: z.string().optional(),
+  termsAccepted: z.literal(true),
 });
 
 export async function POST(request: Request) {

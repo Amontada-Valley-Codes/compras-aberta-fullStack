@@ -2,7 +2,7 @@
   "name": "backend",
   "version": "1.0.0",
   "scripts": {
-    "test:analytics": "tsx --test tests/payments.test.ts",
+    "test:analytics": "tsx --test tests/payments.test.ts tests/registration-terms.test.ts tests/registration-terms.persistence.test.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/server.js",

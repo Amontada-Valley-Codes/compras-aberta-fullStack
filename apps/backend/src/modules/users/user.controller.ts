@@ -10,7 +10,7 @@ const createAdminSchema = z.object({
   password: z.string().min(6, "Senha deve ter pelo menos 6 caracteres"),
 });
 
-const registerManagerSchema = z.object({
+export const registerManagerSchema = z.object({
   name: z
     .string()
     .trim()
@@ -18,6 +18,7 @@ const registerManagerSchema = z.object({
     .max(120, "Nome deve ter no máximo 120 caracteres"),
   email,
   password,
+  termsAccepted: z.literal(true, { error: "É necessário aceitar os termos para criar a conta." }),
 });
 
 const userController = {

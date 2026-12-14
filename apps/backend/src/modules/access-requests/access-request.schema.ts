@@ -46,6 +46,10 @@ const createAccessRequestSchema = z.object({
     .optional()
     .transform((value) => value || undefined)
     .describe("Observação opcional para a equipe de análise."),
+
+  termsAccepted: z.literal(true, {
+    error: "É necessário aceitar os termos para enviar a solicitação.",
+  }),
 });
 
 const listAccessRequestsSchema = z.object({

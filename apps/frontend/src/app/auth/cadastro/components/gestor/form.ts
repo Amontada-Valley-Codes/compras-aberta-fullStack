@@ -35,6 +35,7 @@ export interface GestorData {
   email: string
   password: string
   passwordConfirmation: string
+  termsAccepted: boolean
 }
 
 export type GestorField = keyof GestorData
@@ -44,6 +45,7 @@ export const GESTOR_INITIAL_DATA: GestorData = {
   email: '',
   password: '',
   passwordConfirmation: '',
+  termsAccepted: false,
 }
 
 const servidorSchema = z
@@ -69,6 +71,7 @@ export const GESTOR_FIELD_STEP: Record<GestorField, number> = {
   email: STEP_SERVIDOR,
   password: STEP_SERVIDOR,
   passwordConfirmation: STEP_SERVIDOR,
+  termsAccepted: STEP_REVISAO,
 }
 
 // Corpo do POST /api/managers/register.
@@ -77,6 +80,7 @@ export function buildGestorPayload(data: GestorData) {
     name: data.name.trim(),
     email: data.email.trim(),
     password: data.password,
+    termsAccepted: data.termsAccepted,
   }
 }
 

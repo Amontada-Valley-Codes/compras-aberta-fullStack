@@ -34,6 +34,7 @@ export interface CreateAccessRequestInput {
   cnpj: string;
   municipioIbge: number;
   message?: string;
+  termsAccepted: true;
 }
 
 export const accessStatusLabel: Record<AccessStatus, string> = {

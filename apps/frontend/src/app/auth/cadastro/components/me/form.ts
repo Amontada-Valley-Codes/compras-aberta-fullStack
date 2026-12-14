@@ -72,6 +72,7 @@ export interface MEData {
   nome_empresa: string
   porte_empresa: Porte
   files: Partial<Record<DocumentField, File>>
+  termsAccepted: boolean
 }
 
 export type MEField = Exclude<keyof MEData, 'files'> | DocumentField
@@ -85,6 +86,7 @@ export const ME_INITIAL_DATA: MEData = {
   nome_empresa: '',
   porte_empresa: '',
   files: {},
+  termsAccepted: false,
 }
 
 export function formatFileSize(bytes: number) {
@@ -163,6 +165,7 @@ export const ME_FIELD_STEP: Record<MEField, number> = {
   email: STEP_RESPONSAVEL,
   password: STEP_RESPONSAVEL,
   passwordConfirmation: STEP_RESPONSAVEL,
+  termsAccepted: STEP_REVISAO,
   cnpj: STEP_EMPRESA,
   nome_empresa: STEP_EMPRESA,
   porte_empresa: STEP_EMPRESA,
@@ -182,6 +185,7 @@ export function buildMEFormData(data: MEData) {
   formData.set('cnpj', onlyDigits(data.cnpj))
   formData.set('nome_empresa', data.nome_empresa.trim())
   formData.set('porte_empresa', data.porte_empresa)
+  formData.set('termsAccepted', data.termsAccepted ? 'true' : 'false')
   for (const { field } of DOCUMENTS) {
     const file = data.files[field]
     if (file) formData.set(field, file)
